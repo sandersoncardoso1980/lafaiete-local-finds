@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Mall data (categories, stores, listings) is read publicly from Lovable Cloud via the browser client in `src/lib/mall.ts` query options; tables are read-only for anon until an admin area exists. Why: simple public directory.
+- VIP advertisers are `stores.is_vip = true`; the home carousel lists only those. Why: single flag keeps VIP placement easy to manage.
+- Listing kinds are `produto`, `servico`, `promocao`. Why: one table covers products, services and promotions.
