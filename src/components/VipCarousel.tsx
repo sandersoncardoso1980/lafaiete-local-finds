@@ -34,13 +34,13 @@ export function VipCarousel({ stores }: { stores: Vip[] }) {
   };
   const visible = [0, 1, 2].map((o) => stores[(index + o) % n]!).slice(0, Math.min(3, n));
   const control =
-    "grid h-11 w-11 place-items-center rounded-full border bg-card transition-colors hover:bg-accent";
+    "grid h-10 w-10 place-items-center rounded-full border bg-card transition-colors hover:bg-accent sm:h-11 sm:w-11";
 
   return (
     <section id="destaques" aria-label="Anunciantes VIP">
-      <div className="mb-6 flex items-end justify-between gap-4">
-        <div>
-          <h2 className="text-3xl font-semibold md:text-4xl">Destaques da cidade</h2>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+        <div className="min-w-0">
+          <h2 className="text-2xl font-semibold sm:text-3xl md:text-4xl">Destaques da cidade</h2>
           <p className="mt-1.5 text-muted-foreground">Lojas e prestadores com destaque VIP.</p>
         </div>
         <div className="flex shrink-0 gap-2">
@@ -67,32 +67,35 @@ export function VipCarousel({ stores }: { stores: Vip[] }) {
             key={s.id}
             to="/lojas/$slug"
             params={{ slug: s.slug }}
-            className={`group relative min-h-72 flex-col justify-between overflow-hidden rounded-[1.75rem] p-6 text-white transition-shadow hover:shadow-lift ${i > 0 ? "hidden md:flex" : "flex"}`}
+            className={`group relative min-h-64 min-w-0 flex-col justify-between overflow-hidden rounded-[1.75rem] p-5 text-white transition-shadow hover:shadow-lift sm:min-h-72 sm:p-6 ${i > 0 ? "hidden md:flex" : "flex"}`}
             style={{ background: `var(--gem-${gemIndex(s.slug)})` }}
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-12 right-2 select-none font-display text-[13rem] font-semibold leading-none text-white/10"
+              className="pointer-events-none absolute -bottom-12 right-2 select-none font-display text-[10rem] font-semibold leading-none text-white/10 sm:text-[13rem]"
             >
               {s.name.trim().charAt(0).toUpperCase()}
             </span>
             <div className="relative flex items-start justify-between gap-3">
               {s.categories?.name ? (
-                <span className="rounded-full bg-white/15 px-3 py-1 text-sm font-medium">
+                <span className="min-w-0 break-words rounded-full bg-white/15 px-3 py-1 text-sm font-medium">
                   {s.categories.name}
                 </span>
               ) : (
                 <span />
               )}
-              <VipBadge />
+              <VipBadge className="shrink-0" />
             </div>
-            <div className="relative">
-              <h3 className="text-3xl font-semibold leading-tight">{s.name}</h3>
+            <div className="relative min-w-0">
+              <h3 className="break-words text-2xl font-semibold leading-tight sm:text-3xl">
+                {s.name}
+              </h3>
               {s.tagline && <p className="mt-1.5 max-w-[26ch] text-white/85">{s.tagline}</p>}
               <div className="mt-5 flex items-center justify-between gap-3">
                 {s.neighborhood ? (
-                  <p className="flex items-center gap-1.5 text-sm text-white/80">
-                    <MapPin className="h-4 w-4" aria-hidden="true" /> {s.neighborhood}
+                  <p className="flex min-w-0 items-center gap-1.5 text-sm text-white/80">
+                    <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="min-w-0 break-words">{s.neighborhood}</span>
                   </p>
                 ) : (
                   <span />
@@ -110,7 +113,7 @@ export function VipCarousel({ stores }: { stores: Vip[] }) {
       </div>
 
       {n > 1 && (
-        <div className="mt-3 flex justify-center">
+        <div className="mt-3 flex flex-wrap justify-center">
           {stores.map((s, i) => (
             <button
               key={s.id}

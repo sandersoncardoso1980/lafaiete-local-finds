@@ -1,22 +1,29 @@
 import { Link } from "@tanstack/react-router";
-import { Gem } from "lucide-react";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t">
+    <footer className="mt-16 border-t sm:mt-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <Gem className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <img
+            src="/logo-laf360.png"
+            alt="LAF360"
+            width={56}
+            height={56}
+            loading="lazy"
+            className="h-14 w-14 shrink-0 object-contain"
+          />
+          <div className="min-w-0">
             <p className="font-display font-semibold leading-tight">Lafaiete Shopping Virtual</p>
             <p className="text-sm text-muted-foreground">
               O comércio de Conselheiro Lafaiete, MG, num só lugar.
             </p>
           </div>
         </div>
-        <nav aria-label="Rodapé" className="flex gap-5 text-sm font-medium text-muted-foreground">
+        <nav
+          aria-label="Rodapé"
+          className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted-foreground"
+        >
           <Link to="/" className="hover:text-foreground">
             Início
           </Link>
