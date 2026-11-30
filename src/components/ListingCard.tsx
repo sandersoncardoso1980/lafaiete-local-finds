@@ -19,14 +19,14 @@ export function ListingCard({ l }: { l: L }) {
   const promo = l.kind === "promocao";
   return (
     <article className="flex min-w-0 flex-1 flex-col rounded-3xl border bg-card p-5 shadow-soft">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${promo ? "bg-promo text-promo-foreground" : "bg-secondary text-secondary-foreground"}`}
         >
           {kindLabel[l.kind as Kind] ?? l.kind}
         </span>
         {off !== null && (
-          <span className="rounded-full bg-promo/10 px-2.5 py-0.5 text-xs font-semibold text-promo">
+          <span className="whitespace-nowrap rounded-full bg-promo/10 px-2.5 py-0.5 text-xs font-semibold text-promo">
             {off}% de desconto
           </span>
         )}

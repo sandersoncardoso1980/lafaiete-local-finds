@@ -241,6 +241,16 @@
   }
 }
 
+/* Fills the active dot of the VIP banner while the slide is on screen. */
+@keyframes banner-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Hide the scrollbar on horizontal scrollers (chips, mobile offer rows). */
 @utility no-scrollbar {
   scrollbar-width: none;
