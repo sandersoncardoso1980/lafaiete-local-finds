@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Store } from "lucide-react";
 import { discountPercent, formatPrice, kindLabel, type Kind } from "@/lib/mall";
+import { MerchantImage } from "@/components/MerchantImage";
 
 type L = {
   id: string;
@@ -9,6 +10,7 @@ type L = {
   description: string;
   price_cents: number | null;
   old_price_cents: number | null;
+  image_path?: string | null;
   stores?: { name: string; slug: string } | null;
 };
 
@@ -19,6 +21,7 @@ export function ListingCard({ l }: { l: L }) {
   const promo = l.kind === "promocao";
   return (
     <article className="flex min-w-0 flex-1 flex-col rounded-3xl border bg-card p-4 shadow-soft sm:p-5">
+      {l.image_path && <MerchantImage path={l.image_path} alt={l.title} className="mb-4 aspect-square w-full rounded-lg" />}
       <div className="flex flex-wrap items-center gap-2">
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${promo ? "bg-promo text-promo-foreground" : "bg-secondary text-secondary-foreground"}`}

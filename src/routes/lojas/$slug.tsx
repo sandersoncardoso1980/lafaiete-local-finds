@@ -13,6 +13,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ListingCard } from "@/components/ListingCard";
 import { StoreMark, VipBadge } from "@/components/StoreMark";
+import { MerchantImage } from "@/components/MerchantImage";
 
 export const Route = createFileRoute("/lojas/$slug")({
   loader: async ({ context, params }) => {
@@ -123,6 +124,7 @@ function StorePage() {
           <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Todas as lojas
         </Link>
 
+        {s.cover_path && <MerchantImage path={s.cover_path} alt={`Foto de ${s.name}`} className="mb-6 aspect-[16/7] w-full rounded-lg" />}
         <section className="rounded-[2rem] bg-surface p-6 sm:p-10 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-12">
           <div>
             <StoreMark name={s.name} seed={s.slug} className="h-20 w-20 rounded-3xl text-4xl" />

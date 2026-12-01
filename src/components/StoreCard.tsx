@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { StoreMark, VipBadge } from "@/components/StoreMark";
+import { MerchantImage } from "@/components/MerchantImage";
 
 type S = {
   id: string;
@@ -9,6 +10,7 @@ type S = {
   tagline: string | null;
   neighborhood: string | null;
   is_vip: boolean | null;
+  cover_path?: string | null;
   categories: { name: string } | null;
 };
 
@@ -19,11 +21,11 @@ export function StoreCard({ s }: { s: S }) {
       params={{ slug: s.slug }}
       className="group flex min-w-0 gap-3 rounded-3xl border bg-card p-4 shadow-soft transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-lift sm:gap-4"
     >
-      <StoreMark
+      {s.cover_path ? <MerchantImage path={s.cover_path} alt={s.name} className="h-12 w-12 shrink-0 rounded-2xl sm:h-14 sm:w-14" /> : <StoreMark
         name={s.name}
         seed={s.slug}
         className="h-12 w-12 rounded-2xl text-lg sm:h-14 sm:w-14 sm:text-xl"
-      />
+      />}
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <h3 className="line-clamp-2 min-w-0 break-words text-base font-semibold leading-snug sm:text-lg">

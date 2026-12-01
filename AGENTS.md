@@ -33,3 +33,5 @@ use the editor.
 - Mall data (categories, stores, listings) is read publicly from Lovable Cloud via the browser client in `src/lib/mall.ts` query options; tables are read-only for anon until an admin area exists. Why: simple public directory.
 - VIP advertisers are `stores.is_vip = true`; the home carousel lists only those. Why: single flag keeps VIP placement easy to manage.
 - Listing kinds are `produto`, `servico`, `promocao`. Why: one table covers products, services and promotions.
+- Merchant ownership uses a nullable `stores.owner_id`; keep legacy demo stores unowned. Why: existing public listings remain intact while merchant accounts are introduced.
+- Store covers and listing images use single Storage paths on their respective rows, with the private merchant-images bucket and signed URLs for referenced public images. Why: respect workspace storage restrictions without exposing unlinked uploads.

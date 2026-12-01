@@ -40,6 +40,7 @@ export type Database = {
           created_at: string
           description: string
           id: string
+          image_path: string | null
           kind: string
           old_price_cents: number | null
           price_cents: number | null
@@ -50,6 +51,7 @@ export type Database = {
           created_at?: string
           description?: string
           id?: string
+          image_path?: string | null
           kind: string
           old_price_cents?: number | null
           price_cents?: number | null
@@ -60,6 +62,7 @@ export type Database = {
           created_at?: string
           description?: string
           id?: string
+          image_path?: string | null
           kind?: string
           old_price_cents?: number | null
           price_cents?: number | null
@@ -80,6 +83,7 @@ export type Database = {
         Row: {
           address: string
           category_id: string
+          cover_path: string | null
           created_at: string
           description: string
           hours: string
@@ -87,6 +91,7 @@ export type Database = {
           is_vip: boolean
           name: string
           neighborhood: string
+          owner_id: string | null
           phone: string
           slug: string
           tagline: string
@@ -95,6 +100,7 @@ export type Database = {
         Insert: {
           address?: string
           category_id: string
+          cover_path?: string | null
           created_at?: string
           description?: string
           hours?: string
@@ -102,6 +108,7 @@ export type Database = {
           is_vip?: boolean
           name: string
           neighborhood?: string
+          owner_id?: string | null
           phone?: string
           slug: string
           tagline?: string
@@ -110,6 +117,7 @@ export type Database = {
         Update: {
           address?: string
           category_id?: string
+          cover_path?: string | null
           created_at?: string
           description?: string
           hours?: string
@@ -117,6 +125,7 @@ export type Database = {
           is_vip?: boolean
           name?: string
           neighborhood?: string
+          owner_id?: string | null
           phone?: string
           slug?: string
           tagline?: string
