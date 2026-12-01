@@ -15,6 +15,13 @@
       "when": 1796102230409,
       "tag": "0001_prepare_merchant_store_images",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796102574679,
+      "tag": "0002_merchant_owner_write_access",
+      "breakpoints": true
     }
   ]
 }

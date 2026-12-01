@@ -1,0 +1,11 @@
+GRANT INSERT (owner_id, name, slug, category_id, tagline, description, address, neighborhood, phone, whatsapp, hours, cover_path) ON public.stores TO authenticated;
+GRANT UPDATE (name, slug, category_id, tagline, description, address, neighborhood, phone, whatsapp, hours, cover_path) ON public.stores TO authenticated;
+GRANT INSERT (store_id, kind, title, description, price_cents, old_price_cents, image_path) ON public.listings TO authenticated;
+GRANT UPDATE (kind, title, description, price_cents, old_price_cents, image_path) ON public.listings TO authenticated;
+GRANT DELETE ON public.listings TO authenticated;
+CREATE POLICY "Owners create stores" ON public.stores FOR INSERT TO authenticated WITH CHECK (owner_id = (select auth.uid()) AND is_vip = false AND (cover_path IS NULL OR split_part(cover_path, '/', 1) = (select auth.uid())::text));
+CREATE POLICY "Owners edit stores" ON public.stores FOR UPDATE TO authenticated USING (owner_id = (select auth.uid())) WITH CHECK (owner_id = (select auth.uid()) AND (cover_path IS NULL OR split_part(cover_path, '/', 1) = (select auth.uid())::text));
+CREATE POLICY "Owners create listings" ON public.listings FOR INSERT TO authenticated WITH CHECK (EXISTS (SELECT 1 FROM public.stores s WHERE s.id = store_id AND s.owner_id = (select auth.uid())) AND (image_path IS NULL OR split_part(image_path, '/', 1) = (select auth.uid())::text));
+CREATE POLICY "Owners edit listings" ON public.listings FOR UPDATE TO authenticated USING (EXISTS (SELECT 1 FROM public.stores s WHERE s.id = store_id AND s.owner_id = (select auth.uid()))) WITH CHECK (EXISTS (SELECT 1 FROM public.stores s WHERE s.id = store_id AND s.owner_id = (select auth.uid())) AND (image_path IS NULL OR split_part(image_path, '/', 1) = (select auth.uid())::text));
+CREATE POLICY "Owners delete listings" ON public.listings FOR DELETE TO authenticated USING (EXISTS (SELECT 1 FROM public.stores s WHERE s.id = store_id AND s.owner_id = (select auth.uid())));
+ALTER POLICY "View published merchant images" ON storage.objects USING (bucket_id = 'merchant-images' AND ((storage.foldername(name))[1] = (select auth.uid())::text OR EXISTS (SELECT 1 FROM public.stores WHERE cover_path = storage.objects.name) OR EXISTS (SELECT 1 FROM public.listings WHERE image_path = storage.objects.name)));
