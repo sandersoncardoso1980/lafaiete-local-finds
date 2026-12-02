@@ -35,3 +35,5 @@ use the editor.
 - Listing kinds are `produto`, `servico`, `promocao`. Why: one table covers products, services and promotions.
 - Merchant ownership uses a nullable `stores.owner_id`; keep legacy demo stores unowned. Why: existing public listings remain intact while merchant accounts are introduced.
 - Store covers and listing images use single Storage paths on their respective rows, with the private merchant-images bucket and signed URLs for referenced public images. Why: respect workspace storage restrictions without exposing unlinked uploads.
+- Merchant accounts use Cloud Auth with Google and Lovable sign-in and no profiles table; store ownership is the only merchant record. Why: the user wants only establishment data stored.
+- Merchants cannot set `is_vip` or `owner_id` after creation; column grants and RLS enforce this. Why: VIP placement is a paid/admin decision.
