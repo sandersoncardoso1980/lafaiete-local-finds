@@ -21,6 +21,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           icon?: string
           id?: string
@@ -47,6 +48,7 @@ export type Database = {
           store_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -79,6 +81,40 @@ export type Database = {
           },
         ]
       }
+      merchant_subscriptions: {
+        Row: {
+          access_source: string
+          created_at: string
+          current_period_end: string | null
+          status: string
+          stripe_customer_id: string | null
+          stripe_subscription_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_source?: string
+          created_at?: string
+          current_period_end?: string | null
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          access_source?: string
+          created_at?: string
+          current_period_end?: string | null
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       stores: {
         Row: {
           address: string
@@ -97,6 +133,7 @@ export type Database = {
           tagline: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           category_id: string

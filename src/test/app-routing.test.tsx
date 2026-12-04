@@ -14,4 +14,13 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it.each(["/", "/lojas/qualquer-loja"])("keeps the customer route %s free of authentication", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes(path);
+
+    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(matches.every((match) => router.routesById[match.routeId]?.options.beforeLoad == null)).toBe(true);
+  });
 });

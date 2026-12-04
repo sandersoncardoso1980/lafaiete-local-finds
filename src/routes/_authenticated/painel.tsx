@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
-import { LogOut, Pencil, Plus, Trash2 } from "lucide-react";
+import { CreditCard, LogOut, Pencil, Plus, RefreshCw, Settings, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { merchantQuery, merchantSlug, parseMerchantPrice, removeMerchantImage, uploadMerchantImage } from "@/lib/merchant";
 import { formatPrice, kindLabel, type Kind } from "@/lib/mall";
@@ -10,6 +11,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { MerchantPhotoField } from "@/components/MerchantPhotoField";
 import { MerchantImage } from "@/components/MerchantImage";
+import { createMerchantCheckout, createMerchantPortal } from "@/lib/stripe.functions";
+import { formatSubscriptionDate, MERCHANT_PLAN, type MerchantSubscription } from "@/lib/subscription";
 
 export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({ meta: [{ title: "Painel do lojista — Lafaiete Shopping Virtual" }, { name: "robots", content: "noindex" }] }),
@@ -26,7 +29,7 @@ const field = "space-y-1.5 text-sm font-medium";
 const val = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
 function Painel() {
-  const { data } = useSuspenseQuery(merchantQuery);
+  const { data } = useSuspenseQuery({ ...merchantQuery, refetchInterval: 60_000, refetchOnWindowFocus: true });
   const [storeId, setStoreId] = useState<string | null>(data.stores[0]?.id ?? null);
   const [editingStore, setEditingStore] = useState(data.stores.length === 0);
   const navigate = useNavigate();
@@ -34,14 +37,46 @@ function Painel() {
   return <div className="min-h-screen bg-background">
     <header className="border-b bg-card"><div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4"><Link to="/" className="flex items-center gap-2"><img src="/logo-laf360.png" alt="LAF360" className="h-11 w-11 object-contain" /><span className="font-semibold">Painel do lojista</span></Link><Button variant="ghost" onClick={async () => { await supabase.auth.signOut(); await navigate({ to: "/" }); }}><LogOut />Sair</Button></div></header>
     <main className="mx-auto max-w-6xl space-y-8 px-4 py-8">
-      <section className="rounded-lg border border-gold/50 bg-gold/15 p-4 text-sm"><strong>Assinatura ainda não ativada.</strong> Seus cadastros já podem ser preparados; a cobrança será liberada quando o pagamento estiver configurado.</section>
-      <div className="flex flex-wrap items-center gap-2">{data.stores.map((s) => <Button key={s.id} variant={s.id === store?.id ? "default" : "outline"} onClick={() => { setStoreId(s.id); setEditingStore(false); }}>{s.name}</Button>)}<Button variant="outline" onClick={() => { setStoreId(null); setEditingStore(true); }}><Plus />Novo estabelecimento</Button></div>
-      {editingStore || !store ? <StoreForm key={storeId ?? "new"} data={data} store={storeId ? store : undefined} onSaved={(id) => { setStoreId(id); setEditingStore(false); }} onCancel={data.stores.length ? () => setEditingStore(false) : undefined} /> : <>
-        <section className="overflow-hidden rounded-lg border bg-card">{store.cover_path && <MerchantImage path={store.cover_path} alt={`Foto de ${store.name}`} className="aspect-[16/5] w-full" />}<div className="flex flex-wrap items-start justify-between gap-4 p-5"><div><h1 className="text-3xl font-semibold">{store.name}</h1><p className="mt-1 text-muted-foreground">{store.tagline}</p></div><div className="flex gap-2"><Button variant="outline" asChild><Link to="/lojas/$slug" params={{ slug: store.slug }}>Ver página</Link></Button><Button onClick={() => setEditingStore(true)}><Pencil />Editar loja</Button></div></div></section>
-        <Listings store={store} userId={data.userId} />
-      </>}
+      <SubscriptionCard subscription={data.subscription} />
+      {data.subscription.subscribed ? <>
+        <div className="flex flex-wrap items-center gap-2">{data.stores.map((s) => <Button key={s.id} variant={s.id === store?.id ? "default" : "outline"} onClick={() => { setStoreId(s.id); setEditingStore(false); }}>{s.name}</Button>)}<Button variant="outline" onClick={() => { setStoreId(null); setEditingStore(true); }}><Plus />Novo estabelecimento</Button></div>
+        {editingStore || !store ? <StoreForm key={storeId ?? "new"} data={data} store={storeId ? store : undefined} onSaved={(id) => { setStoreId(id); setEditingStore(false); }} onCancel={data.stores.length ? () => setEditingStore(false) : undefined} /> : <>
+          <section className="overflow-hidden rounded-lg border bg-card">{store.cover_path && <MerchantImage path={store.cover_path} alt={`Foto de ${store.name}`} className="aspect-[16/5] w-full" />}<div className="flex flex-wrap items-start justify-between gap-4 p-5"><div><h1 className="text-3xl font-semibold">{store.name}</h1><p className="mt-1 text-muted-foreground">{store.tagline}</p></div><div className="flex gap-2"><Button variant="outline" asChild><Link to="/lojas/$slug" params={{ slug: store.slug }}>Ver página</Link></Button><Button onClick={() => setEditingStore(true)}><Pencil />Editar loja</Button></div></div></section>
+          <Listings store={store} userId={data.userId} />
+        </>}
+      </> : <section className="rounded-lg border border-dashed p-8 text-center"><h2 className="text-xl font-semibold">Seu espaço de divulgação está pronto</h2><p className="mx-auto mt-2 max-w-xl text-muted-foreground">Assine para cadastrar seu estabelecimento e publicar produtos, serviços e promoções. Seus clientes navegam e entram em contato gratuitamente, sem precisar de assinatura.</p></section>}
     </main>
   </div>;
+}
+
+function SubscriptionCard({ subscription }: { subscription: MerchantSubscription }) {
+  const qc = useQueryClient();
+  const checkoutFn = useServerFn(createMerchantCheckout);
+  const portalFn = useServerFn(createMerchantPortal);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState<"checkout" | "portal" | "refresh" | null>(null);
+  const renewal = formatSubscriptionDate(subscription.currentPeriodEnd);
+  const open = (url: string) => { const opened = window.open(url, "_blank", "noopener,noreferrer"); if (!opened) window.location.assign(url); };
+  const run = async (action: "checkout" | "portal") => {
+    setBusy(action); setError("");
+    try { const { url } = action === "checkout" ? await checkoutFn() : await portalFn(); open(url); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Não foi possível abrir o Stripe. Tente novamente."); }
+    finally { setBusy(null); }
+  };
+  const refresh = async () => { setBusy("refresh"); setError(""); try { await qc.invalidateQueries({ queryKey: ["merchant"] }); } catch { setError("Não foi possível atualizar a assinatura."); } finally { setBusy(null); } };
+  return <section className={`rounded-lg border p-5 ${subscription.subscribed ? "border-primary/40 bg-primary/5" : "border-gold/50 bg-gold/15"}`}>
+    <div className="flex flex-wrap items-start justify-between gap-4"><div>
+      <p className="text-sm font-medium text-primary">{MERCHANT_PLAN.name}</p>
+      <h1 className="mt-1 text-2xl font-semibold">{subscription.subscribed ? subscription.source === "cortesia" ? "Assinatura ativa por cortesia" : "Assinatura ativa" : subscription.status === "past_due" ? "Pagamento pendente" : "Divulgue seu negócio em Lafaiete"}</h1>
+      <p className="mt-2 text-sm text-muted-foreground">{subscription.subscribed ? subscription.source === "cortesia" ? "Seu acesso de lojista está liberado, sem cobrança." : `R$ 49,90 por mês${renewal ? ` · Próxima renovação: ${renewal}` : ""}` : "R$ 49,90 por mês · cancele quando quiser pelo Stripe."}</p>
+    </div><div className="flex flex-wrap gap-2">
+      {!subscription.subscribed && <Button disabled={busy !== null} onClick={() => void run("checkout")}><CreditCard />{busy === "checkout" ? "Abrindo..." : subscription.status === "past_due" ? "Regularizar assinatura" : "Assinar por R$ 49,90/mês"}</Button>}
+      {subscription.hasStripeCustomer && <Button variant="outline" disabled={busy !== null} onClick={() => void run("portal")}><Settings />{busy === "portal" ? "Abrindo..." : "Gerenciar assinatura"}</Button>}
+      <Button variant="ghost" disabled={busy !== null} onClick={() => void refresh()}><RefreshCw className={busy === "refresh" ? "animate-spin" : ""} />Atualizar status</Button>
+    </div></div>
+    {!subscription.subscribed && <p className="mt-3 text-sm">Após concluir o pagamento na aba do Stripe, volte aqui e toque em “Atualizar status”.</p>}
+    {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
+  </section>;
 }
 
 function StoreForm({ data, store, onSaved, onCancel }: { data: Data; store: Store | undefined; onSaved: (id: string) => void; onCancel: (() => void) | undefined }) {

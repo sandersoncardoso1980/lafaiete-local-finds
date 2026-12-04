@@ -1,11 +1,15 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { MERCHANT_IMAGE_BUCKET, validateMerchantImageFiles } from "@/lib/merchant-images";
+import { getMerchantSubscription } from "@/lib/stripe.functions";
 
 export const merchantQuery = queryOptions({
   queryKey: ["merchant"],
   queryFn: async () => {
-    const { data: auth, error: authError } = await supabase.auth.getUser();
+    const [{ data: auth, error: authError }, subscription] = await Promise.all([
+      supabase.auth.getUser(),
+      getMerchantSubscription(),
+    ]);
     if (authError || !auth.user) throw new Error("Entre para acessar sua loja.");
     const [stores, categories] = await Promise.all([
       supabase.from("stores").select("*, listings(*)").eq("owner_id", auth.user.id).order("created_at", { ascending: false }).limit(100),
@@ -13,7 +17,7 @@ export const merchantQuery = queryOptions({
     ]);
     if (stores.error) throw stores.error;
     if (categories.error) throw categories.error;
-    return { stores: stores.data, categories: categories.data, userId: auth.user.id };
+    return { stores: stores.data, categories: categories.data, userId: auth.user.id, subscription };
   },
 });
 
