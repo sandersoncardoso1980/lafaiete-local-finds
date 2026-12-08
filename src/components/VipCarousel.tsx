@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Crown, MapPin, Pause, Play } from "lucide-react";
+import { MerchantImage } from "@/components/MerchantImage";
 import { VipBadge } from "@/components/StoreMark";
 import { gemIndex } from "@/lib/mall";
 
@@ -10,6 +11,7 @@ type Vip = {
   slug: string;
   tagline: string | null;
   neighborhood: string | null;
+  cover_path?: string | null;
   categories: { name: string } | null;
 };
 
@@ -73,12 +75,26 @@ export function VipCarousel({ stores }: { stores: Vip[] }) {
             className={`group relative min-h-64 min-w-0 flex-col justify-between overflow-hidden rounded-[1.75rem] p-5 text-white ring-1 ring-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:min-h-72 sm:p-6 ${i > 0 ? "hidden md:flex" : "flex"}`}
             style={{ background: `var(--gem-${gemIndex(s.slug)})` }}
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-12 right-2 select-none font-display text-[10rem] font-semibold leading-none text-white/10 sm:text-[13rem]"
-            >
-              {s.name.trim().charAt(0).toUpperCase()}
-            </span>
+            {s.cover_path ? (
+              <>
+                <MerchantImage
+                  path={s.cover_path}
+                  alt={s.name}
+                  className="absolute inset-0 h-full w-full rounded-none"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/80"
+                />
+              </>
+            ) : (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-12 right-2 select-none font-display text-[10rem] font-semibold leading-none text-white/10 sm:text-[13rem]"
+              >
+                {s.name.trim().charAt(0).toUpperCase()}
+              </span>
+            )}
             <div className="relative flex items-start justify-between gap-3">
               {s.categories?.name ? (
                 <span className="glass-ink min-w-0 break-words rounded-full border px-3 py-1 text-sm font-medium text-white">
