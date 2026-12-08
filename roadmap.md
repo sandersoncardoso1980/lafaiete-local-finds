@@ -6,3 +6,7 @@
 - [x] Conectar a conta Stripe própria.
 - [x] Criar assinatura mensal de R$ 49,90, checkout e verificação periódica no Stripe.
 - [x] Liberar o painel por assinatura ativa, mantendo Sanderson Cardoso como assinante e clientes sempre gratuitos.
+
+# Página inicial
+
+- [x] Remover o vídeo de entrada e deixar o visual mais amigável e intuitivo.

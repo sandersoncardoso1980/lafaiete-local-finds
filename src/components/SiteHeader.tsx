@@ -41,7 +41,7 @@ export function SiteHeader() {
             to="/painel"
             className="whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-sm font-semibold text-ink-foreground transition-opacity hover:opacity-90 sm:px-4"
           >
-            Área<span className="hidden sm:inline"> do lojista</span>
+            Área do lojista
           </Link>
         </div>
       </div>
