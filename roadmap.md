@@ -15,3 +15,7 @@
 
 - [x] Restringir leitura dos registros completos de lojas, preservando o catálogo comercial público.
 - [x] Restringir leitura direta de fotos aos donos e validar links temporários de fotos publicadas.
+# Renovação visual
+
+- [ ] Aplicar cores suaves, apresentação moderna e efeitos discretos, preservando busca, categorias e destaques VIP.
+- [ ] Verificar navegação e apresentação no computador e no celular.

@@ -20,11 +20,11 @@ export function ListingCard({ l }: { l: L }) {
   const off = discountPercent(l.price_cents, l.old_price_cents);
   const promo = l.kind === "promocao";
   return (
-    <article className="flex min-w-0 flex-1 flex-col rounded-3xl border bg-card p-4 shadow-soft sm:p-5">
+    <article className="flex min-w-0 flex-1 flex-col rounded-lg border bg-card p-5 shadow-soft shopping-tile sm:p-6">
       {l.image_path && <MerchantImage path={l.image_path} alt={l.title} className="mb-4 aspect-square w-full rounded-lg" />}
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${promo ? "bg-promo text-promo-foreground" : "bg-secondary text-secondary-foreground"}`}
+          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${promo ? "bg-blush text-promo" : "bg-secondary text-secondary-foreground"}`}
         >
           {kindLabel[l.kind as Kind] ?? l.kind}
         </span>
@@ -42,7 +42,7 @@ export function ListingCard({ l }: { l: L }) {
         <div className="mt-5 border-t pt-4">
           {old && <p className="text-sm text-muted-foreground line-through">{old}</p>}
           {price && (
-            <p className="font-display text-2xl font-semibold leading-none tracking-tight text-primary">
+            <p className="font-display text-2xl font-semibold leading-none tracking-normal text-primary">
               {price}
             </p>
           )}

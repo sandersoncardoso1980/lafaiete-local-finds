@@ -8,7 +8,12 @@ import {
   Clock,
   Crown,
   MapPin,
-  MessageCircle,
+  Heart,
+  Shirt,
+  Utensils,
+  House,
+  Smartphone,
+  Wrench,
   Pause,
   Play,
   Search,
@@ -21,6 +26,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ListingCard } from "@/components/ListingCard";
 import { StoreCard } from "@/components/StoreCard";
 import { MerchantImage } from "@/components/MerchantImage";
+import { Button } from "@/components/ui/button";
 import { StoreMark, VipBadge } from "@/components/StoreMark";
 
 export const Route = createFileRoute("/")({
@@ -129,34 +135,29 @@ function Index() {
     ? discountPercent(currentVipPromo.price_cents, currentVipPromo.old_price_cents)
     : null;
 
-  const categoryBtnBase =
-    "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors";
-  const categoryBtnActive = "border-primary bg-primary text-primary-foreground shadow-xs";
-  const categoryBtnIdle = "bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground";
-
   return (
     <div className="min-h-dvh overflow-x-clip bg-background text-foreground selection:bg-primary/15 selection:text-primary">
       <SiteHeader />
 
       <main>
-        <section className="border-b bg-surface/60 py-10 sm:py-14">
+        <section className="border-b bg-surface/60 pb-8 pt-9 sm:pb-10 sm:pt-12">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-xs">
+            <div className="mx-auto max-w-3xl text-center rise-in">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-primary">
                 <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 Conselheiro Lafaiete • MG
               </div>
-              <h1 className="mt-5 text-balance text-3xl font-bold tracking-tight min-[400px]:text-4xl sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
-                Tudo o que Lafaiete tem, <span className="text-primary">em um só lugar.</span>
-              </h1>
+              <p className="mt-4 font-display text-4xl font-bold text-primary sm:text-5xl">LAF360<span className="text-foreground">.</span></p>
+              <h1 className="mt-2 text-balance text-2xl font-semibold sm:text-4xl">Seu shopping em Lafaiete.</h1>
               <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Encontre lojas, ofertas e serviços da cidade e fale direto com quem vende. Para o cliente, é sempre grátis.
+                Lojas que você conhece. Descobertas que você vai adorar.
+                <span className="mt-1 block text-sm">Produtos, serviços e ofertas locais. Para você, sempre grátis.</span>
               </p>
 
               <form
                 role="search"
                 onSubmit={onSearch}
-                className="mx-auto mt-7 flex w-full max-w-2xl items-center gap-2 rounded-2xl border bg-card p-2 pl-4 shadow-soft transition focus-within:border-primary/60 focus-within:ring-4 focus-within:ring-primary/10 sm:rounded-full"
+                className="mx-auto mt-6 flex w-full max-w-2xl items-center gap-2 rounded-full border bg-card p-2 pl-4 shadow-soft transition focus-within:border-primary/60 focus-within:ring-4 focus-within:ring-primary/10 sm:rounded-full"
               >
                 <label htmlFor="busca" className="sr-only">Buscar lojas, produtos e serviços</label>
                 <Search className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -169,20 +170,20 @@ function Index() {
                   className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted-foreground sm:text-[15px]"
                 />
                 {q && (
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     onClick={() => setQ("")}
                     className="hidden rounded-full px-2.5 py-1 text-xs font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground sm:inline-flex"
                   >
                     Limpar
-                  </button>
+                  </Button>
                 )}
-                <button
+                <Button
                   type="submit"
                   className="inline-flex shrink-0 items-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 sm:rounded-full sm:px-6"
                 >
                   Buscar
-                </button>
+                </Button>
               </form>
 
               {term && (
@@ -191,209 +192,14 @@ function Index() {
                     <strong className="font-semibold text-foreground">{stores.length}</strong>{" "}
                     {stores.length === 1 ? "loja encontrada" : "lojas encontradas"} para “{q}”
                   </span>
-                  <button type="button" onClick={clearFilters} className="text-xs font-semibold text-primary hover:underline">
+                  <Button variant="ghost" type="button" onClick={clearFilters} className="text-xs font-semibold text-primary hover:underline">
                     Limpar filtro
-                  </button>
+                  </Button>
                 </div>
               )}
             </div>
 
-            <ol className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-3">
-              {[
-                { icon: Search, title: "1. Busque", text: "Digite o produto, serviço ou loja." },
-                { icon: Store, title: "2. Abra a vitrine", text: "Veja ofertas, contato e horário." },
-                { icon: MessageCircle, title: "3. Fale com a loja", text: "Chame no WhatsApp e combine direto." },
-              ].map((step) => (
-                <li key={step.title} className="flex items-start gap-3 rounded-2xl border bg-card/80 p-4 text-left">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
-                    <step.icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span>
-                    <strong className="block text-sm font-semibold">{step.title}</strong>
-                    <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{step.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section aria-labelledby="vip-title" className="py-8 sm:py-12">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-foreground">
-                  <Crown className="h-4 w-4" aria-hidden="true" />
-                  Comércios VIP
-                </span>
-                <h2 id="vip-title" className="mt-1 text-2xl font-bold sm:text-3xl">Destaques da nossa cidade</h2>
-              </div>
-              {vips.length > 1 && (
-                <div className="flex items-center gap-2">
-                  <button type="button" onClick={() => setIsPaused((value) => !value)} aria-label={isPaused ? "Reproduzir destaques" : "Pausar destaques"} className="grid h-10 w-10 place-items-center rounded-full border bg-card transition hover:bg-accent">
-                    {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-                  </button>
-                  <button type="button" onClick={prevSlide} aria-label="Anúncio VIP anterior" className="grid h-10 w-10 place-items-center rounded-full border bg-card transition hover:bg-accent">
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button type="button" onClick={nextSlide} aria-label="Próximo anúncio VIP" className="grid h-10 w-10 place-items-center rounded-full border bg-card transition hover:bg-accent">
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {currentVip ? (
-              <div
-                aria-roledescription="carousel"
-                aria-label="Anúncios de comércios VIP"
-                className="overflow-hidden rounded-3xl border bg-card shadow-soft"
-              >
-                <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-                  <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <VipBadge />
-                      {currentVip.categories?.name && (
-                        <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground">
-                          {currentVip.categories.name}
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="mt-4 break-words text-2xl font-bold sm:text-3xl lg:text-4xl">{currentVip.name}</h3>
-                    <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">
-                      {currentVip.tagline || "Comércio local em destaque no Lafaiete Shopping Virtual."}
-                    </p>
-
-                    {currentVipPromo && (
-                      <div className="mt-5 flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm">
-                        <Tag className="h-4 w-4 shrink-0 text-gold-foreground" aria-hidden="true" />
-                        <span className="min-w-0 break-words font-semibold">{currentVipPromo.title}</span>
-                        {currentVipPromo.price_cents != null && <span className="font-bold">• {formatPrice(currentVipPromo.price_cents)}</span>}
-                        {currentVipDiscount !== null && currentVipDiscount > 0 && (
-                          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">-{currentVipDiscount}%</span>
-                        )}
-                      </div>
-                    )}
-
-                    <div className="mt-5 space-y-2 text-sm text-muted-foreground">
-                      {(currentVip.address || currentVip.neighborhood) && (
-                        <p className="flex items-start gap-2">
-                          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                          <span>{[currentVip.address, currentVip.neighborhood].filter(Boolean).join(" — ")}</span>
-                        </p>
-                      )}
-                      {currentVip.hours && (
-                        <p className="flex items-start gap-2">
-                          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                          <span>{currentVip.hours}</span>
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="mt-6 flex flex-col gap-3 min-[420px]:flex-row">
-                      <Link to="/lojas/$slug" params={{ slug: currentVip.slug }} className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
-                        Visitar loja <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                      <a href="#lojas" className="inline-flex items-center justify-center rounded-full border bg-background px-5 py-2.5 text-sm font-medium transition hover:bg-accent">
-                        Ver todas as lojas
-                      </a>
-                    </div>
-                  </div>
-
-                  {currentVip.cover_path ? (
-                    <MerchantImage path={currentVip.cover_path} alt={`Foto de ${currentVip.name}`} className="min-h-64 w-full lg:min-h-[25rem]" />
-                  ) : (
-                    <div className="grid min-h-64 place-items-center bg-secondary lg:min-h-[25rem]">
-                      <StoreMark name={currentVip.name} seed={currentVip.slug} className="h-28 w-28 rounded-3xl text-6xl" />
-                    </div>
-                  )}
-                </div>
-
-                {vips.length > 1 && (
-                  <div className="flex items-center justify-center gap-2 border-t px-4 py-3">
-                    {vips.map((vip, index) => {
-                      const active = index === safeSlideIndex;
-                      return (
-                        <button
-                          key={vip.id}
-                          type="button"
-                          onClick={() => setActiveSlide(index)}
-                          aria-label={`Ver anúncio de ${vip.name}`}
-                          aria-current={active ? "true" : "false"}
-                          className={`h-2 rounded-full transition-all ${active ? "w-7 bg-primary" : "w-2 bg-border hover:bg-muted-foreground/50"}`}
-                        />
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="rounded-3xl border border-dashed bg-card p-8 text-center">
-                <Crown className="mx-auto h-7 w-7 text-gold-foreground" aria-hidden="true" />
-                <h3 className="mt-3 text-lg font-semibold">Espaço para comércios VIP</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Os anúncios em destaque aparecem aqui.</p>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {featured.length > 0 && (
-          <section id="promocoes" className="scroll-mt-20 border-y bg-card py-10 sm:py-14">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">Ofertas da cidade</span>
-                  <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Promoções em destaque</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">Oportunidades para aproveitar direto com as lojas.</p>
-                </div>
-                {promos.length > 3 && (
-                  <a href="#promocoes-todas" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-                    Ver todas <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-                {featured.map((listing) => <ListingCard key={listing.id} l={listing} />)}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {data.categories.length > 0 && (
-          <section className="py-8 sm:py-10" aria-labelledby="categorias-title">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                <h2 id="categorias-title" className="text-xl font-bold">O que você quer encontrar?</h2>
-                {cat && (
-                  <button type="button" onClick={() => setCat(null)} className="text-xs font-semibold text-primary hover:underline">
-                    Mostrar todas as categorias
-                  </button>
-                )}
-              </div>
-              <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-                <button type="button" onClick={() => setCat(null)} className={`${categoryBtnBase} ${cat === null ? categoryBtnActive : categoryBtnIdle}`}>
-                  Todas
-                </button>
-                {data.categories.map((category) => {
-                  const isSelected = cat === category.id;
-                  return (
-                    <button
-                      key={category.id}
-                      type="button"
-                      onClick={() => setCat(isSelected ? null : category.id)}
-                      aria-pressed={isSelected}
-                      className={`${categoryBtnBase} ${isSelected ? categoryBtnActive : categoryBtnIdle}`}
-                    >
-                      {category.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-        )}
-
-        <section id="lojas" className="scroll-mt-20 py-8 sm:py-12">
+            <section id="lojas" className="scroll-mt-20 py-8 sm:py-12">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
@@ -418,16 +224,16 @@ function Index() {
                 <p className="mx-auto mt-1.5 max-w-md text-sm text-muted-foreground">
                   Tente outro nome, produto, bairro ou categoria.
                 </p>
-                <button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
+                <Button variant="ghost" type="button" onClick={clearFilters} className="mt-5 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
                   Limpar busca e filtros
-                </button>
+                </Button>
               </div>
             )}
           </div>
         </section>
 
         {promos.length > 3 && (
-          <section id="promocoes-todas" className="scroll-mt-20 border-y bg-card py-10 sm:py-14">
+          <section id="promocoes-todas" className="scroll-mt-20 border-y bg-blush/40 py-10 sm:py-14">
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
               <div className="mb-6">
                 <span className="text-xs font-semibold uppercase tracking-wider text-primary">Mais oportunidades</span>
@@ -440,19 +246,19 @@ function Index() {
           </section>
         )}
 
-        <section id="anuncie" className="scroll-mt-20 py-10 sm:py-14">
+        <section id="anuncie" className="scroll-mt-20 border-t bg-secondary/60 py-10 sm:py-14">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col items-start justify-between gap-5 rounded-3xl bg-ink p-6 text-ink-foreground sm:p-8 md:flex-row md:items-center">
+            <div className="flex flex-col items-start justify-between gap-5 py-3 text-foreground md:flex-row md:items-center">
               <div>
-                <p className="text-sm font-medium text-ink-foreground/70">Para comerciantes e prestadores de serviço</p>
+                <p className="text-sm font-medium text-primary">Para comerciantes e prestadores de serviço</p>
                 <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Seu negócio também pode estar aqui</h2>
-                <p className="mt-2 max-w-2xl text-ink-foreground/75">
+                <p className="mt-2 max-w-2xl text-muted-foreground">
                   Cadastre seu estabelecimento e divulgue produtos, serviços e promoções para Lafaiete.
                 </p>
               </div>
-              <Link to="/painel" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
+              <Button asChild className="h-11 shrink-0 rounded-full px-5"><Link to="/painel">
                 Acessar área do lojista <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </Link></Button>
             </div>
           </div>
         </section>

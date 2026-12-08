@@ -15,7 +15,7 @@ export function StoreMark({
     <span
       aria-hidden="true"
       className={cn(
-        "grid shrink-0 place-items-center font-display font-semibold text-white",
+        "grid shrink-0 place-items-center font-display font-semibold text-gem-foreground",
         className,
       )}
       style={{ background: `var(--gem-${gemIndex(seed)})` }}

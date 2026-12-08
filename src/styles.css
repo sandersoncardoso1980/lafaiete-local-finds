@@ -69,6 +69,9 @@
   --color-promo: var(--promo);
   --color-promo-foreground: var(--promo-foreground);
   --color-surface: var(--surface);
+  --color-blush: var(--blush);
+  --color-sky: var(--sky);
+  --color-gem-foreground: var(--gem-foreground);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --shadow-soft:
@@ -88,16 +91,16 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   /* Porcelain page, pure white cards, pale mineral surface for large panels. */
-  --background: oklch(0.984 0.004 175);
+  --background: oklch(0.989 0.003 170);
   --foreground: oklch(0.24 0.035 200);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.24 0.035 200);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.24 0.035 200);
   /* Tourmaline */
-  --primary: oklch(0.5 0.105 185);
+  --primary: oklch(0.46 0.095 175);
   --primary-foreground: oklch(0.99 0.004 175);
   --secondary: oklch(0.953 0.022 175);
   --secondary-foreground: oklch(0.33 0.07 190);
@@ -107,20 +110,23 @@
   --accent-foreground: oklch(0.28 0.05 195);
   --destructive: oklch(0.58 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --surface: oklch(0.955 0.02 175);
+  --surface: oklch(0.962 0.022 170);
   --ink: oklch(0.23 0.04 205);
   --ink-foreground: oklch(0.97 0.008 175);
+  --blush: oklch(0.963 0.025 15);
+  --sky: oklch(0.96 0.025 235);
+  --gem-foreground: oklch(0.3 0.04 190);
   /* Topaz and garnet */
-  --gold: oklch(0.84 0.15 82);
+  --gold: oklch(0.936 0.075 85);
   --gold-foreground: oklch(0.28 0.06 70);
-  --promo: oklch(0.57 0.21 27);
+  --promo: oklch(0.52 0.15 15);
   --promo-foreground: oklch(0.99 0 0);
   /* Deep gem fields for VIP tiles and store monograms (white text stays readable). */
-  --gem-1: oklch(0.42 0.09 185);
-  --gem-2: oklch(0.4 0.12 255);
-  --gem-3: oklch(0.41 0.14 310);
-  --gem-4: oklch(0.44 0.14 22);
-  --gem-5: oklch(0.47 0.1 65);
+  --gem-1: oklch(0.91 0.055 170);
+  --gem-2: oklch(0.92 0.035 235);
+  --gem-3: oklch(0.92 0.043 345);
+  --gem-4: oklch(0.93 0.047 30);
+  --gem-5: oklch(0.93 0.065 85);
   --border: oklch(0.915 0.012 175);
   --input: oklch(0.9 0.015 175);
   --ring: oklch(0.5 0.105 185);
@@ -141,6 +147,9 @@
 
 .dark {
   color-scheme: dark;
+  --blush: oklch(0.27 0.045 15);
+  --sky: oklch(0.27 0.04 235);
+  --gem-foreground: oklch(0.3 0.04 190);
   --background: oklch(0.17 0.025 205);
   --foreground: oklch(0.97 0.008 175);
   --card: oklch(0.215 0.03 205);
@@ -200,7 +209,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     text-wrap: balance;
   }
 
@@ -246,5 +255,31 @@
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Quiet motion and consistent surfaces across the public shopping experience. */
+@utility shopping-tile {
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover { transform: none; }
+  }
+}
+@utility category-tile {
+  &:nth-child(3n + 1) { --category-surface: var(--secondary); }
+  &:nth-child(3n + 2) { --category-surface: var(--blush); }
+  &:nth-child(3n) { --category-surface: var(--sky); }
+  background: var(--category-surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

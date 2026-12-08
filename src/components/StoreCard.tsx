@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { StoreMark, VipBadge } from "@/components/StoreMark";
 import { MerchantImage } from "@/components/MerchantImage";
 
@@ -19,19 +19,19 @@ export function StoreCard({ s }: { s: S }) {
     <Link
       to="/lojas/$slug"
       params={{ slug: s.slug }}
-      className="group flex min-w-0 gap-3 rounded-3xl border bg-card p-4 shadow-soft transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-lift sm:gap-4"
+      className="group flex min-w-0 gap-3 rounded-lg border bg-card p-5 shadow-soft shopping-tile sm:gap-4"
     >
-      {s.cover_path ? <MerchantImage path={s.cover_path} alt={s.name} className="h-12 w-12 shrink-0 rounded-2xl sm:h-14 sm:w-14" /> : <StoreMark
+      {s.cover_path ? <MerchantImage path={s.cover_path} alt={s.name} className="h-12 w-12 shrink-0 rounded-lg sm:h-14 sm:w-14" /> : <StoreMark
         name={s.name}
         seed={s.slug}
-        className="h-12 w-12 rounded-2xl text-lg sm:h-14 sm:w-14 sm:text-xl"
+        className="h-12 w-12 rounded-lg text-lg sm:h-14 sm:w-14 sm:text-xl"
       />}
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <h3 className="line-clamp-2 min-w-0 break-words text-base font-semibold leading-snug sm:text-lg">
             {s.name}
           </h3>
-          {s.is_vip && <VipBadge className="shrink-0" />}
+          {s.is_vip ? <VipBadge className="shrink-0" /> : <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />}
         </div>
         {s.tagline && (
           <p className="mt-0.5 line-clamp-2 break-words text-sm text-muted-foreground">
