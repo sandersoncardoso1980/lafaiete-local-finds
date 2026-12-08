@@ -83,18 +83,23 @@ function StoreForm({ data, store, onSaved, onCancel }: { data: Data; store: Stor
   const qc = useQueryClient();
   const [file, setFile] = useState<File | null>(null);
   const [removePhoto, setRemovePhoto] = useState(false);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [removeLogo, setRemoveLogo] = useState(false);
   const save = useMutation({ mutationFn: async (f: FormData) => {
     const name = val(f, "name"); if (!name) throw new Error("Informe o nome do estabelecimento.");
     const cover = file ? await uploadMerchantImage(file, data.userId) : removePhoto ? null : store?.cover_path ?? null;
-    const row = { name, category_id: val(f, "category_id"), tagline: val(f, "tagline"), description: val(f, "description"), address: val(f, "address"), neighborhood: val(f, "neighborhood"), phone: val(f, "phone"), whatsapp: val(f, "whatsapp").replace(/\D/g, ""), hours: val(f, "hours"), cover_path: cover };
+    const logo = logoFile ? await uploadMerchantImage(logoFile, data.userId) : removeLogo ? null : store?.logo_path ?? null;
+    const row = { name, category_id: val(f, "category_id"), tagline: val(f, "tagline"), description: val(f, "description"), address: val(f, "address"), neighborhood: val(f, "neighborhood"), phone: val(f, "phone"), whatsapp: val(f, "whatsapp").replace(/\D/g, ""), hours: val(f, "hours"), cover_path: cover, logo_path: logo };
     const result = store ? await supabase.from("stores").update(row).eq("id", store.id).select("id").single() : await supabase.from("stores").insert({ ...row, owner_id: data.userId, slug: `${merchantSlug(name)}-${crypto.randomUUID().slice(0, 6)}` }).select("id").single();
-    if (result.error) { if (file) await removeMerchantImage(cover); throw new Error("Não foi possível salvar o estabelecimento."); }
+    if (result.error) { if (file) await removeMerchantImage(cover); if (logoFile) await removeMerchantImage(logo); throw new Error("Não foi possível salvar o estabelecimento."); }
     if (store?.cover_path && store.cover_path !== cover) await removeMerchantImage(store.cover_path);
+    if (store?.logo_path && store.logo_path !== logo) await removeMerchantImage(store.logo_path);
     return result.data.id;
   }, onSuccess: async (id) => { await Promise.all([qc.invalidateQueries({ queryKey: ["merchant"] }), qc.invalidateQueries({ queryKey: ["home"] }), qc.invalidateQueries({ queryKey: ["store"] })]); onSaved(id); } });
   const submit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); save.mutate(new FormData(e.currentTarget)); };
   return <form onSubmit={submit} className="space-y-6 rounded-lg border bg-card p-5 sm:p-7"><h1 className="text-2xl font-semibold">{store ? "Editar estabelecimento" : "Cadastrar estabelecimento"}</h1>
     <MerchantPhotoField label="Foto da loja" path={removePhoto ? null : store?.cover_path ?? null} file={file} onChange={(f) => { setFile(f); setRemovePhoto(false); }} onRemove={() => { setFile(null); setRemovePhoto(true); }} />
+    <MerchantPhotoField label="Logo da loja" path={removeLogo ? null : store?.logo_path ?? null} file={logoFile} onChange={(f) => { setLogoFile(f); setRemoveLogo(false); }} onRemove={() => { setLogoFile(null); setRemoveLogo(true); }} />
     <div className="grid gap-4 sm:grid-cols-2"><label className={field}>Nome<Input name="name" required defaultValue={store?.name} /></label><label className={field}>Categoria<select name="category_id" required defaultValue={store?.category_id ?? data.categories[0]?.id} className="h-9 w-full rounded-md border bg-background px-3">{data.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label><label className={`${field} sm:col-span-2`}>Frase curta<Input name="tagline" defaultValue={store?.tagline} /></label><label className={`${field} sm:col-span-2`}>Descrição<Textarea name="description" defaultValue={store?.description} /></label><label className={field}>Endereço<Input name="address" defaultValue={store?.address} /></label><label className={field}>Bairro<Input name="neighborhood" defaultValue={store?.neighborhood} /></label><label className={field}>Telefone<Input name="phone" defaultValue={store?.phone} /></label><label className={field}>WhatsApp<Input name="whatsapp" placeholder="5531999999999" defaultValue={store?.whatsapp} /></label><label className={`${field} sm:col-span-2`}>Horário<Input name="hours" defaultValue={store?.hours} /></label></div>
     {save.error && <p role="alert" className="text-sm text-destructive">{save.error.message}</p>}<div className="flex gap-2"><Button disabled={save.isPending}>{save.isPending ? "Salvando..." : "Salvar estabelecimento"}</Button>{onCancel && <Button type="button" variant="outline" onClick={onCancel}>Cancelar</Button>}</div></form>;
 }

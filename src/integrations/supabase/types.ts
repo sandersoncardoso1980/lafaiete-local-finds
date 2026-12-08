@@ -132,6 +132,7 @@ export type Database = {
           hours: string
           id: string
           is_vip: boolean
+          logo_path: string | null
           name: string
           neighborhood: string
           owner_id: string | null
@@ -150,6 +151,7 @@ export type Database = {
           hours?: string
           id?: string
           is_vip?: boolean
+          logo_path?: string | null
           name: string
           neighborhood?: string
           owner_id?: string | null
@@ -167,6 +169,7 @@ export type Database = {
           hours?: string
           id?: string
           is_vip?: boolean
+          logo_path?: string | null
           name?: string
           neighborhood?: string
           owner_id?: string | null
@@ -197,6 +200,7 @@ export type Database = {
           hours: string | null
           id: string | null
           is_vip: boolean | null
+          logo_path: string | null
           name: string | null
           neighborhood: string | null
           phone: string | null
@@ -214,6 +218,7 @@ export type Database = {
           hours?: string | null
           id?: string | null
           is_vip?: boolean | null
+          logo_path?: string | null
           name?: string | null
           neighborhood?: string | null
           phone?: string | null
@@ -230,6 +235,7 @@ export type Database = {
           hours?: string | null
           id?: string | null
           is_vip?: boolean | null
+          logo_path?: string | null
           name?: string | null
           neighborhood?: string | null
           phone?: string | null
