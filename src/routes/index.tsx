@@ -150,38 +150,39 @@ function Index() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
           />
-          {/* Overlay claro em gradiente branco/dourado para o texto continuar legível. */}
+          {/* Overlay escuro (marrom quente) na frente da imagem e atrás dos
+              textos, para a foto ficar mais escura e o conteúdo se destacar. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/90 via-background/75 to-background/90"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/70 to-ink/85"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-gold/20 via-transparent to-primary/10"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-gold/30 via-transparent to-primary/25"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-gold/40 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-gold/30 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-24 top-40 h-64 w-64 rounded-full bg-primary/15 blur-3xl"
+            className="pointer-events-none absolute -left-24 top-40 h-64 w-64 rounded-full bg-primary/25 blur-3xl"
           />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mx-auto max-w-3xl text-center rise-in">
-              <div className="glass inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold text-primary">
-                <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              <div className="glass-ink inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold text-gold">
+                <MapPin className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                 Conselheiro Lafaiete • MG
               </div>
-              <p className="mt-5 font-display text-5xl font-bold tracking-tight text-primary sm:text-6xl">
-                LAF360<span className="text-foreground">.</span>
+              <p className="mt-5 font-display text-5xl font-bold tracking-tight text-gold drop-shadow-[0_2px_10px_rgb(0_0_0/0.5)] sm:text-6xl">
+                LAF360<span className="text-white">.</span>
               </p>
-              <h1 className="mt-3 text-balance text-3xl font-bold leading-tight sm:text-5xl">
+              <h1 className="mt-3 text-balance text-3xl font-bold leading-tight text-white drop-shadow-[0_2px_12px_rgb(0_0_0/0.5)] sm:text-5xl">
                 Seu shopping em Lafaiete.
               </h1>
-              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/85 drop-shadow-[0_1px_8px_rgb(0_0_0/0.5)] sm:text-lg">
                 Lojas que você conhece. Descobertas que você vai adorar.
-                <span className="mt-1 block text-sm">
+                <span className="mt-1 block text-sm text-white/70">
                   Produtos, serviços e ofertas locais. Para você, sempre grátis.
                 </span>
               </p>
@@ -189,7 +190,7 @@ function Index() {
               <form
                 role="search"
                 onSubmit={onSearch}
-                className="glass-strong mx-auto mt-7 flex w-full max-w-2xl items-center gap-2 rounded-full border p-2 pl-4 transition focus-within:border-primary/60 focus-within:ring-4 focus-within:ring-primary/10"
+                className="glass-strong mx-auto mt-7 flex w-full max-w-2xl items-center gap-2 rounded-full border p-2 pl-4 transition focus-within:border-gold/60 focus-within:ring-4 focus-within:ring-gold/40"
               >
                 <label htmlFor="busca" className="sr-only">
                   Buscar lojas, produtos e serviços
@@ -224,39 +225,38 @@ function Index() {
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                 <a
                   href="#lojas"
-                  className="glass inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-white/50"
+                  className="glass inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium text-foreground transition-shadow hover:shadow-lift"
                 >
                   <Store className="h-4 w-4 text-primary" aria-hidden="true" /> Ver lojas
                 </a>
                 <a
                   href="#promocoes"
-                  className="glass inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-white/50"
+                  className="glass inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium text-foreground transition-shadow hover:shadow-lift"
                 >
                   <Tag className="h-4 w-4 text-promo" aria-hidden="true" /> Promoções
                 </a>
                 <a
                   href="#destaques"
-                  className="glass inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-white/50"
+                  className="glass inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium text-foreground transition-shadow hover:shadow-lift"
                 >
-                  <Crown className="h-4 w-4 text-gold-foreground" aria-hidden="true" /> Destaques
-                  VIP
+                  <Crown className="h-4 w-4 text-primary" aria-hidden="true" /> Destaques VIP
                 </a>
               </div>
 
               {term && (
                 <div
-                  className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted-foreground"
+                  className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-white/80"
                   aria-live="polite"
                 >
                   <span>
-                    <strong className="font-semibold text-foreground">{stores.length}</strong>{" "}
+                    <strong className="font-semibold text-white">{stores.length}</strong>{" "}
                     {stores.length === 1 ? "loja encontrada" : "lojas encontradas"} para “{q}”
                   </span>
                   <Button
                     variant="ghost"
                     type="button"
                     onClick={clearFilters}
-                    className="text-xs font-semibold text-primary hover:underline"
+                    className="text-xs font-semibold text-white hover:underline"
                   >
                     Limpar filtro
                   </Button>
