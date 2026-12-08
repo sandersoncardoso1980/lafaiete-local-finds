@@ -14,9 +14,11 @@
 /*
  * Design system definition.
  *
- * Direction: a light, airy mineral palette. Minas Gerais is the land of gemstones, so the
- * brand colors borrow from them: tourmaline (primary), topaz (VIP), garnet (promotions) and
- * a set of deeper "gem" fields used for VIP tiles and store monograms.
+ * Direction: white with gold. A warm porcelain white base with champagne and
+ * amber gold as the brand color: gold (primary), topaz/champagne (VIP) and deep
+ * bronze-gold (promotions), plus a set of warm "gem" fields (champagne, amber,
+ * peach, cream, sand) used for VIP tiles and store monograms. No green or cool
+ * tones anywhere in the palette.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
@@ -96,99 +98,103 @@
 
 :root {
   --radius: 0.875rem;
-  /* Porcelain page, pure white cards, pale mineral surface for large panels. */
-  --background: oklch(0.989 0.003 170);
-  --foreground: oklch(0.24 0.035 200);
+  /* Warm porcelain white page, pure white cards, champagne surface for large panels. */
+  --background: oklch(0.992 0.004 80);
+  --foreground: oklch(0.25 0.02 70);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.035 200);
+  --card-foreground: oklch(0.25 0.02 70);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.035 200);
-  /* Tourmaline */
-  --primary: oklch(0.46 0.095 175);
-  --primary-foreground: oklch(0.99 0.004 175);
-  --secondary: oklch(0.953 0.022 175);
-  --secondary-foreground: oklch(0.33 0.07 190);
-  --muted: oklch(0.965 0.006 175);
-  --muted-foreground: oklch(0.49 0.03 200);
-  --accent: oklch(0.948 0.026 175);
-  --accent-foreground: oklch(0.28 0.05 195);
+  --popover-foreground: oklch(0.25 0.02 70);
+  /* Gold (amber): dark enough for white button text and display text. */
+  --primary: oklch(0.52 0.14 78);
+  --primary-foreground: oklch(0.99 0.01 80);
+  --secondary: oklch(0.955 0.03 80);
+  --secondary-foreground: oklch(0.35 0.05 75);
+  --muted: oklch(0.965 0.008 80);
+  --muted-foreground: oklch(0.48 0.02 70);
+  --accent: oklch(0.95 0.035 80);
+  --accent-foreground: oklch(0.3 0.05 75);
   --destructive: oklch(0.58 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --surface: oklch(0.962 0.022 170);
-  --ink: oklch(0.23 0.04 205);
-  --ink-foreground: oklch(0.97 0.008 175);
-  --blush: oklch(0.963 0.025 15);
-  --sky: oklch(0.96 0.025 235);
-  --gem-foreground: oklch(0.3 0.04 190);
-  /* Topaz and garnet */
-  --gold: oklch(0.936 0.075 85);
-  --gold-foreground: oklch(0.28 0.06 70);
-  --promo: oklch(0.52 0.15 15);
+  --surface: oklch(0.965 0.025 80);
+  --ink: oklch(0.24 0.02 70);
+  --ink-foreground: oklch(0.98 0.005 80);
+  /* Warm champagne (blush) and champagne (sky) — no cool tones. */
+  --blush: oklch(0.955 0.03 40);
+  --sky: oklch(0.95 0.04 75);
+  --gem-foreground: oklch(0.32 0.05 70);
+  /* Champagne gold (VIP) and deep bronze-gold (promotions). */
+  --gold: oklch(0.88 0.1 80);
+  --gold-foreground: oklch(0.32 0.07 70);
+  --promo: oklch(0.45 0.12 70);
   --promo-foreground: oklch(0.99 0 0);
-  /* Deep gem fields for VIP tiles and store monograms (white text stays readable). */
-  --gem-1: oklch(0.91 0.055 170);
-  --gem-2: oklch(0.92 0.035 235);
-  --gem-3: oklch(0.92 0.043 345);
-  --gem-4: oklch(0.93 0.047 30);
-  --gem-5: oklch(0.93 0.065 85);
-  --border: oklch(0.915 0.012 175);
-  --input: oklch(0.9 0.015 175);
-  --ring: oklch(0.5 0.105 185);
-  --chart-1: oklch(0.5 0.105 185);
-  --chart-2: oklch(0.84 0.15 82);
-  --chart-3: oklch(0.57 0.21 27);
-  --chart-4: oklch(0.4 0.12 255);
-  --chart-5: oklch(0.41 0.14 310);
-  --sidebar: oklch(0.984 0.004 175);
-  --sidebar-foreground: oklch(0.24 0.035 200);
-  --sidebar-primary: oklch(0.5 0.105 185);
-  --sidebar-primary-foreground: oklch(0.99 0.004 175);
-  --sidebar-accent: oklch(0.948 0.026 175);
-  --sidebar-accent-foreground: oklch(0.28 0.05 195);
-  --sidebar-border: oklch(0.915 0.012 175);
-  --sidebar-ring: oklch(0.5 0.105 185);
+  /* Warm gold fields for VIP tiles and store monograms (dark text stays readable). */
+  --gem-1: oklch(0.9 0.07 80);
+  --gem-2: oklch(0.87 0.09 75);
+  --gem-3: oklch(0.89 0.06 45);
+  --gem-4: oklch(0.93 0.04 85);
+  --gem-5: oklch(0.88 0.05 65);
+  --border: oklch(0.9 0.015 75);
+  --input: oklch(0.88 0.02 75);
+  --ring: oklch(0.62 0.14 78);
+  --chart-1: oklch(0.6 0.14 78);
+  --chart-2: oklch(0.84 0.12 82);
+  --chart-3: oklch(0.45 0.1 60);
+  --chart-4: oklch(0.7 0.08 50);
+  --chart-5: oklch(0.55 0.08 40);
+  --sidebar: oklch(0.984 0.004 80);
+  --sidebar-foreground: oklch(0.25 0.02 70);
+  --sidebar-primary: oklch(0.52 0.14 78);
+  --sidebar-primary-foreground: oklch(0.99 0.01 80);
+  --sidebar-accent: oklch(0.95 0.035 80);
+  --sidebar-accent-foreground: oklch(0.3 0.05 75);
+  --sidebar-border: oklch(0.9 0.015 75);
+  --sidebar-ring: oklch(0.62 0.14 78);
 }
 
 .dark {
   color-scheme: dark;
-  --blush: oklch(0.27 0.045 15);
-  --sky: oklch(0.27 0.04 235);
-  --gem-foreground: oklch(0.3 0.04 190);
-  --background: oklch(0.17 0.025 205);
-  --foreground: oklch(0.97 0.008 175);
-  --card: oklch(0.215 0.03 205);
-  --card-foreground: oklch(0.97 0.008 175);
-  --popover: oklch(0.215 0.03 205);
-  --popover-foreground: oklch(0.97 0.008 175);
-  --primary: oklch(0.72 0.12 182);
-  --primary-foreground: oklch(0.2 0.04 205);
-  --secondary: oklch(0.28 0.035 205);
-  --secondary-foreground: oklch(0.97 0.008 175);
-  --muted: oklch(0.26 0.03 205);
-  --muted-foreground: oklch(0.72 0.03 195);
-  --accent: oklch(0.29 0.04 200);
-  --accent-foreground: oklch(0.97 0.008 175);
+  /* Warm dark brown, not green: light gold primary on a warm charcoal base. */
+  --blush: oklch(0.28 0.03 40);
+  --sky: oklch(0.28 0.03 75);
+  --gem-foreground: oklch(0.32 0.05 70);
+  --background: oklch(0.18 0.015 70);
+  --foreground: oklch(0.96 0.01 80);
+  --card: oklch(0.22 0.015 70);
+  --card-foreground: oklch(0.96 0.01 80);
+  --popover: oklch(0.22 0.015 70);
+  --popover-foreground: oklch(0.96 0.01 80);
+  --primary: oklch(0.78 0.12 80);
+  --primary-foreground: oklch(0.22 0.03 70);
+  --secondary: oklch(0.28 0.02 70);
+  --secondary-foreground: oklch(0.96 0.01 80);
+  --muted: oklch(0.26 0.015 70);
+  --muted-foreground: oklch(0.74 0.02 75);
+  --accent: oklch(0.29 0.02 70);
+  --accent-foreground: oklch(0.96 0.01 80);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --surface: oklch(0.24 0.03 205);
-  --ink: oklch(0.12 0.02 205);
-  --ink-foreground: oklch(0.97 0.008 175);
+  --surface: oklch(0.24 0.015 70);
+  --ink: oklch(0.12 0.01 70);
+  --ink-foreground: oklch(0.96 0.01 80);
+  --promo: oklch(0.7 0.13 80);
+  --promo-foreground: oklch(0.22 0.03 70);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.72 0.12 182);
-  --chart-1: oklch(0.72 0.12 182);
-  --chart-2: oklch(0.84 0.15 82);
-  --chart-3: oklch(0.68 0.2 27);
-  --chart-4: oklch(0.65 0.15 255);
-  --chart-5: oklch(0.66 0.16 310);
-  --sidebar: oklch(0.215 0.03 205);
-  --sidebar-foreground: oklch(0.97 0.008 175);
-  --sidebar-primary: oklch(0.72 0.12 182);
-  --sidebar-primary-foreground: oklch(0.2 0.04 205);
-  --sidebar-accent: oklch(0.29 0.04 200);
-  --sidebar-accent-foreground: oklch(0.97 0.008 175);
+  --ring: oklch(0.78 0.12 80);
+  --chart-1: oklch(0.78 0.12 80);
+  --chart-2: oklch(0.84 0.12 82);
+  --chart-3: oklch(0.68 0.1 60);
+  --chart-4: oklch(0.72 0.08 50);
+  --chart-5: oklch(0.66 0.07 40);
+  --sidebar: oklch(0.22 0.015 70);
+  --sidebar-foreground: oklch(0.96 0.01 80);
+  --sidebar-primary: oklch(0.78 0.12 80);
+  --sidebar-primary-foreground: oklch(0.22 0.03 70);
+  --sidebar-accent: oklch(0.29 0.02 70);
+  --sidebar-accent-foreground: oklch(0.96 0.01 80);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.72 0.12 182);
+  --sidebar-ring: oklch(0.78 0.12 80);
 }
 
 @layer base {
@@ -262,7 +268,7 @@
   }
 }
 
-/* Soft mineral gradient for the hero, built only from the existing palette. */
+/* Soft gold gradient for the hero, built only from the existing palette. */
 @utility hero-gradient {
   background:
     radial-gradient(
@@ -283,7 +289,7 @@
 }
 
 /*
- * Glassmorphism: frosted surfaces that let the mineral gradient show through.
+ * Glassmorphism: frosted surfaces that let the gold gradient show through.
  * - `glass` is the everyday surface (cards, chips, search bar, footer).
  * - `glass-strong` is for surfaces that sit over busy content (header, contact card).
  * - `glass-white` is for frosted panels over the light gem fields of VIP tiles,
