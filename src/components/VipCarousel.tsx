@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Pause, Play } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Crown, MapPin, Pause, Play } from "lucide-react";
 import { VipBadge } from "@/components/StoreMark";
 import { gemIndex } from "@/lib/mall";
 
@@ -34,13 +34,16 @@ export function VipCarousel({ stores }: { stores: Vip[] }) {
   };
   const visible = [0, 1, 2].map((o) => stores[(index + o) % n]!).slice(0, Math.min(3, n));
   const control =
-    "grid h-10 w-10 place-items-center rounded-full border bg-card transition-colors hover:bg-accent sm:h-11 sm:w-11";
+    "glass grid h-10 w-10 place-items-center rounded-full border transition-colors hover:bg-white/50 hover:text-primary sm:h-11 sm:w-11";
 
   return (
-    <section id="destaques" aria-label="Anunciantes VIP">
+    <section id="destaques" aria-label="Anunciantes VIP" className="scroll-mt-20">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div className="min-w-0">
-          <h2 className="text-2xl font-semibold sm:text-3xl md:text-4xl">Destaques da cidade</h2>
+          <span className="eyebrow">
+            <Crown className="h-3.5 w-3.5" aria-hidden="true" /> Destaques VIP
+          </span>
+          <h2 className="mt-2 text-2xl font-bold sm:text-3xl md:text-4xl">Destaques da cidade</h2>
           <p className="mt-1.5 text-muted-foreground">Lojas e prestadores com destaque VIP.</p>
         </div>
         <div className="flex shrink-0 gap-2">
@@ -67,7 +70,7 @@ export function VipCarousel({ stores }: { stores: Vip[] }) {
             key={s.id}
             to="/lojas/$slug"
             params={{ slug: s.slug }}
-            className={`group relative min-h-64 min-w-0 flex-col justify-between overflow-hidden rounded-[1.75rem] p-5 text-white transition-shadow hover:shadow-lift sm:min-h-72 sm:p-6 ${i > 0 ? "hidden md:flex" : "flex"}`}
+            className={`group relative min-h-64 min-w-0 flex-col justify-between overflow-hidden rounded-[1.75rem] p-5 text-white ring-1 ring-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:min-h-72 sm:p-6 ${i > 0 ? "hidden md:flex" : "flex"}`}
             style={{ background: `var(--gem-${gemIndex(s.slug)})` }}
           >
             <span
@@ -78,7 +81,7 @@ export function VipCarousel({ stores }: { stores: Vip[] }) {
             </span>
             <div className="relative flex items-start justify-between gap-3">
               {s.categories?.name ? (
-                <span className="min-w-0 break-words rounded-full bg-white/15 px-3 py-1 text-sm font-medium">
+                <span className="glass-ink min-w-0 break-words rounded-full border px-3 py-1 text-sm font-medium text-white">
                   {s.categories.name}
                 </span>
               ) : (
@@ -86,11 +89,11 @@ export function VipCarousel({ stores }: { stores: Vip[] }) {
               )}
               <VipBadge className="shrink-0" />
             </div>
-            <div className="relative min-w-0">
-              <h3 className="break-words text-2xl font-semibold leading-tight sm:text-3xl">
+            <div className="glass-ink relative min-w-0 rounded-2xl border p-4">
+              <h3 className="break-words text-2xl font-semibold leading-tight text-white drop-shadow-sm sm:text-3xl">
                 {s.name}
               </h3>
-              {s.tagline && <p className="mt-1.5 max-w-[26ch] text-white/85">{s.tagline}</p>}
+              {s.tagline && <p className="mt-1.5 max-w-[26ch] text-white/90">{s.tagline}</p>}
               <div className="mt-5 flex items-center justify-between gap-3">
                 {s.neighborhood ? (
                   <p className="flex min-w-0 items-center gap-1.5 text-sm text-white/80">
@@ -101,7 +104,7 @@ export function VipCarousel({ stores }: { stores: Vip[] }) {
                   <span />
                 )}
                 <span
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-foreground"
+                  className="glass-strong grid h-10 w-10 shrink-0 place-items-center rounded-full border text-foreground transition-transform duration-300 group-hover:scale-110 group-hover:rotate-45"
                   aria-hidden="true"
                 >
                   <ArrowUpRight className="h-5 w-5" />

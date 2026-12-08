@@ -15,7 +15,7 @@ export function StoreMark({
     <span
       aria-hidden="true"
       className={cn(
-        "grid shrink-0 place-items-center font-display font-semibold text-gem-foreground",
+        "grid shrink-0 place-items-center font-display font-semibold text-gem-foreground ring-1 ring-black/5",
         className,
       )}
       style={{ background: `var(--gem-${gemIndex(seed)})` }}
@@ -29,7 +29,7 @@ export function VipBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-xs font-semibold text-gold-foreground",
+        "inline-flex items-center gap-1 rounded-full bg-gold/80 px-2.5 py-1 text-xs font-bold tracking-wide text-gold-foreground shadow-soft ring-1 ring-white/40 backdrop-blur-md",
         className,
       )}
     >

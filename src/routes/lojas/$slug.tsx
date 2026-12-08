@@ -87,7 +87,7 @@ function InfoRow({
 }) {
   return (
     <div className="flex gap-3.5">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary text-primary">
+      <span className="glass grid h-10 w-10 shrink-0 place-items-center rounded-full border text-primary">
         <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
       </span>
       <div className="min-w-0">
@@ -124,19 +124,31 @@ function StorePage() {
           <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Todas as lojas
         </Link>
 
-        {s.cover_path && <MerchantImage path={s.cover_path} alt={`Foto de ${s.name}`} className="mb-6 aspect-[16/7] w-full rounded-lg" />}
-        <section className="rounded-[2rem] bg-surface p-6 sm:p-10 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-12">
+        {s.cover_path && (
+          <MerchantImage
+            path={s.cover_path}
+            alt={`Foto de ${s.name}`}
+            className="mb-6 aspect-[16/7] w-full rounded-3xl shadow-soft"
+          />
+        )}
+        <section className="hero-gradient glass rounded-[2rem] border p-6 sm:p-10 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-12">
           <div>
-            <StoreMark name={s.name} seed={s.slug} className="h-20 w-20 rounded-3xl text-4xl" />
+            <StoreMark
+              name={s.name}
+              seed={s.slug}
+              className="h-20 w-20 rounded-3xl text-4xl shadow-lift"
+            />
             <div className="mt-6 flex flex-wrap items-center gap-2">
               {s.categories?.name && (
-                <span className="rounded-full bg-card px-3 py-1 text-sm font-medium text-secondary-foreground shadow-soft">
+                <span className="glass rounded-full border px-3 py-1 text-sm font-medium text-secondary-foreground">
                   {s.categories.name}
                 </span>
               )}
               {s.is_vip && <VipBadge className="px-3 py-1 text-sm" />}
             </div>
-            <h1 className="mt-4 text-4xl font-semibold leading-[1.05] md:text-6xl">{s.name}</h1>
+            <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+              {s.name}
+            </h1>
             {s.description && (
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
                 {s.description}
@@ -145,7 +157,7 @@ function StorePage() {
           </div>
 
           {hasContact && (
-            <div className="mt-8 space-y-5 rounded-3xl bg-card p-6 shadow-soft lg:mt-0">
+            <div className="glass-strong mt-8 space-y-5 rounded-3xl border p-6 lg:sticky lg:top-24 lg:mt-0">
               {address && (
                 <InfoRow icon={MapPin} label="Endereço">
                   {address}
@@ -168,7 +180,7 @@ function StorePage() {
                   href={`https://wa.me/${s.whatsapp}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                  className="flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-glow transition-colors hover:bg-primary/90"
                 >
                   <MessageCircle className="h-5 w-5" aria-hidden="true" /> Falar no WhatsApp
                 </a>
@@ -181,7 +193,7 @@ function StorePage() {
           {sections.map(({ k, label, items }) => (
             <section key={k} aria-labelledby={`grupo-${k}`}>
               <div className="mb-5 flex items-center gap-3">
-                <h2 id={`grupo-${k}`} className="text-2xl font-semibold md:text-3xl">
+                <h2 id={`grupo-${k}`} className="font-display text-2xl font-bold md:text-3xl">
                   {label}
                 </h2>
                 <span className="rounded-full bg-secondary px-2.5 py-0.5 text-sm font-medium text-secondary-foreground">
@@ -196,7 +208,7 @@ function StorePage() {
             </section>
           ))}
           {sections.length === 0 && (
-            <p className="rounded-3xl border border-dashed p-10 text-center text-muted-foreground">
+            <p className="glass rounded-3xl border border-dashed p-10 text-center text-muted-foreground">
               Esta loja ainda não publicou produtos, serviços ou promoções.
             </p>
           )}
