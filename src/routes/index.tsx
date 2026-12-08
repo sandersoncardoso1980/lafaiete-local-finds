@@ -142,7 +142,23 @@ function Index() {
 
       <main>
         {/* Hero — seção própria, fechada antes das demais seções. */}
-        <section className="hero-gradient relative overflow-hidden border-b pb-10 pt-12 sm:pb-14 sm:pt-16">
+        <section className="relative flex min-h-[560px] flex-col justify-center overflow-hidden border-b pb-10 pt-12 sm:min-h-[620px] sm:pb-14 sm:pt-16">
+          {/* Foto da entrada do shopping ao fundo, cobrindo todo o hero. */}
+          <img
+            src="/hero-shopping.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          />
+          {/* Overlay claro em gradiente branco/dourado para o texto continuar legível. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/90 via-background/75 to-background/90"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-gold/20 via-transparent to-primary/10"
+          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-gold/40 blur-3xl"
