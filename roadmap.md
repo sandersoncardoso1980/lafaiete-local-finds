@@ -10,3 +10,8 @@
 # Página inicial
 
 - [x] Remover o vídeo de entrada e deixar o visual mais amigável e intuitivo.
+
+# Segurança selecionada
+
+- [x] Restringir leitura dos registros completos de lojas, preservando o catálogo comercial público.
+- [x] Restringir leitura direta de fotos aos donos e validar links temporários de fotos publicadas.

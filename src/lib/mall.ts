@@ -1,5 +1,9 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
+
+// The directory view preserves store-column nullability and omits account IDs.
+type PublicStore = Omit<Database["public"]["Tables"]["stores"]["Row"], "owner_id">;
 
 export type Kind = "produto" | "servico" | "promocao";
 export const kindLabel: Record<Kind, string> = {
@@ -39,17 +43,28 @@ export const homeQuery = queryOptions({
   queryKey: ["home"],
   queryFn: async () => {
     const [stores, listings, categories] = await Promise.all([
-      supabase.from("stores").select("*, categories(name, slug)").order("name"),
+      supabase.from("public_store_directory").select("*").order("name").overrideTypes<PublicStore[], { merge: false }>(),
       supabase
         .from("listings")
-        .select("*, stores(name, slug)")
+        .select("*")
         .order("created_at", { ascending: false }),
       supabase.from("categories").select("*").order("name"),
     ]);
     if (stores.error) throw stores.error;
     if (listings.error) throw listings.error;
     if (categories.error) throw categories.error;
-    return { stores: stores.data, listings: listings.data, categories: categories.data };
+    const directory = stores.data.map((store) => ({
+      ...store,
+      categories: categories.data.find((category) => category.id === store.category_id) ?? null,
+    }));
+    return {
+      stores: directory,
+      listings: listings.data.map((listing) => ({
+        ...listing,
+        stores: directory.find((store) => store.id === listing.store_id) ?? null,
+      })),
+      categories: categories.data,
+    };
   },
 });
 
@@ -58,11 +73,19 @@ export const storeQuery = (slug: string) =>
     queryKey: ["store", slug],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("stores")
-        .select("*, categories(name, slug), listings(*)")
+        .from("public_store_directory")
+        .select("*")
         .eq("slug", slug)
-        .maybeSingle();
+        .overrideTypes<PublicStore[], { merge: false }>();
       if (error) throw error;
-      return data;
+      const store = data[0];
+      if (!store) return null;
+      const [category, listings] = await Promise.all([
+        supabase.from("categories").select("name, slug").eq("id", store.category_id).maybeSingle(),
+        supabase.from("listings").select("*").eq("store_id", store.id),
+      ]);
+      if (category.error) throw category.error;
+      if (listings.error) throw listings.error;
+      return { ...store, categories: category.data, listings: listings.data };
     },
   });

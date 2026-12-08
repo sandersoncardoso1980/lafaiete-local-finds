@@ -30,11 +30,11 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Mall data (categories, stores, listings) is read publicly from Lovable Cloud via the browser client in `src/lib/mall.ts` query options; tables are read-only for anon until an admin area exists. Why: simple public directory.
+- Public mall reads use the read-only `public_store_directory` projection, categories and listings in `src/lib/mall.ts`; full store rows are owner-only. Why: expose commercial contact fields without exposing merchant account identifiers.
 - VIP advertisers are `stores.is_vip = true`; the home carousel lists only those. Why: single flag keeps VIP placement easy to manage.
 - Listing kinds are `produto`, `servico`, `promocao`. Why: one table covers products, services and promotions.
 - Merchant ownership uses a nullable `stores.owner_id`; keep legacy demo stores unowned. Why: existing public listings remain intact while merchant accounts are introduced.
-- Store covers and listing images use single Storage paths on their respective rows, with the private merchant-images bucket and signed URLs for referenced public images. Why: respect workspace storage restrictions without exposing unlinked uploads.
+- Store covers and listing images use single Storage paths in the private merchant-images bucket; direct reads are owner-bound, and `public-images.functions.ts` verifies exact public row references using a publishable client before privileged short-lived URL signing. Why: visitors see published images without storage access to unlinked uploads.
 - Merchant accounts use Cloud Auth with Google and Lovable sign-in and no profiles table; store ownership is the only merchant record. Why: the user wants only establishment data stored.
 - Merchants cannot set `is_vip` or `owner_id` after creation; column grants and RLS enforce this. Why: VIP placement is a paid/admin decision.
 - Merchant subscriptions use the connected Stripe account through authenticated server functions, with access synchronized to `merchant_subscriptions`; no webhook is used unless explicitly requested. Why: subscription checks must be server-verified while courtesy access and free customer browsing remain intact.

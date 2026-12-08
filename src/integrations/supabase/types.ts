@@ -76,6 +76,13 @@ export type Database = {
             foreignKeyName: "listings_store_id_fkey"
             columns: ["store_id"]
             isOneToOne: false
+            referencedRelation: "public_store_directory"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
             referencedRelation: "stores"
             referencedColumns: ["id"]
           },
@@ -180,7 +187,66 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_store_directory: {
+        Row: {
+          address: string | null
+          category_id: string | null
+          cover_path: string | null
+          created_at: string | null
+          description: string | null
+          hours: string | null
+          id: string | null
+          is_vip: boolean | null
+          name: string | null
+          neighborhood: string | null
+          phone: string | null
+          slug: string | null
+          tagline: string | null
+          whatsapp: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          category_id?: string | null
+          cover_path?: string | null
+          created_at?: string | null
+          description?: string | null
+          hours?: string | null
+          id?: string | null
+          is_vip?: boolean | null
+          name?: string | null
+          neighborhood?: string | null
+          phone?: string | null
+          slug?: string | null
+          tagline?: string | null
+          whatsapp?: string | null
+        }
+        Update: {
+          address?: string | null
+          category_id?: string | null
+          cover_path?: string | null
+          created_at?: string | null
+          description?: string | null
+          hours?: string | null
+          id?: string | null
+          is_vip?: boolean | null
+          name?: string | null
+          neighborhood?: string | null
+          phone?: string | null
+          slug?: string | null
+          tagline?: string | null
+          whatsapp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stores_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       [_ in never]: never
